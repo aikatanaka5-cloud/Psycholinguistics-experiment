@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Experiment</title>
+<style>
+    .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        text-align: center;
+        width: 100%;
+    }
+    progress {
+        width: 320px;
+    }
+
+    #word {
+        font-size: 3em;
+        font-weight: bold;
+    }
+    .button-container {
+        display: flex;
+        gap: 20px;
+        margin-top: 20px;
+    }
+    button {
+        font-size: 2em;
+        background: powderblue;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+        <div>
+            <progress id="progressBar" value="0" max="100"></progress>
+        </div>
+        <div>
+            <p id="word">Word</p>
+            <p id="question">Do you know this word?</p>
+        </div>
+        <div class="button-container">
+            <button id="yesButton">Yes</button>
+            <button id="noButton">No</button>
+        </div>
+        <div class="result">
+            <p>Known words: <span id="knownCount">0</span></p>
+            <p>Unknown words: <span id="unknownCount">0</span></p>
+        </div>
+    </div>
+    <div>
+        Published by me.
+    </div>
+</body>
+<script>
+    const words = ["apple", "banana", "cherry", "date", "elderberry"];
+
+    const randomWords = words.sort(() => Math.random() - 0.5);
+
+    const knownWords = [];
+    const unknownWords = [];
+
+    let currentIndex = 0;
+
+    let currentWord;
+    
+    const progressBar = document.getElementById('progressBar');
+    const wordElement = document.getElementById('word');
+
+    const knownCountElement = document.getElementById('knownCount');
+    const unknownCountElement = document.getElementById('unknownCount');
+
+    function updateWord(known) {
+        if (currentIndex < randomWords.length) {
+            currentWord = randomWords[currentIndex];
+            wordElement.textContent = currentWord;
+            progressBar.value = ((currentIndex + 1) / randomWords.length) * 100;
+            
+            knownCountElement.textContent = knownWords.length;
+            unknownCountElement.textContent = unknownWords.length;
+        } else {
+            wordElement.textContent = "Experiment Complete!";
+            progressBar.value = 100;
+            
+            knownCountElement.textContent = knownWords.join(', ');
+            unknownCountElement.textContent = unknownWords.join(', ');
+        }
+    }
+
+    document.querySelectorAll('button').forEach(mybutton => {
+        mybutton.addEventListener('click', () => {
+            currentIndex++;
+
+            if (mybutton.id === 'yesButton') {
+                knownWords.push(currentWord);
+            } else {
+                unknownWords.push(currentWord);
+            }
+            updateWord();
+        });
+    });
+
+    updateWord();
+</script>
+</html>
